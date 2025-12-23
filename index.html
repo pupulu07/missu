@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>For You 🤍</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+}
+
+/* SLIDES */
+.slide{
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    text-align:center;
+    opacity:0;
+    transition:opacity 1.2s ease;
+}
+
+.slide.active{
+    opacity:1;
+    z-index:1;
+}
+
+/* TEXT OVERLAY */
+.overlay{
+    background:rgba(0,0,0,0.55);
+    padding:22px 20px;
+    border-radius:14px;
+    max-width:95%;
+}
+
+.text{
+    color:#fff;
+    font-size:1.4rem;
+    line-height:1.6;
+    min-height:3.5em;
+}
+
+/* LETTER */
+.letter-slide{
+    padding:25px 20px;
+    overflow-y:auto;
+}
+
+.letter{
+    background:rgba(0,0,0,0.75);
+    padding:25px 20px;
+    max-width:650px;
+    margin:auto;
+    color:#eaeaea;
+    font-size:1rem;
+    line-height:1.9;
+    border-radius:16px;
+    text-align:left;
+}
+
+.letter h2{
+    text-align:center;
+    margin-bottom:18px;
+    font-size:1.5rem;
+    color:#fff;
+}
+
+/* FINAL TEXT */
+.final-text{
+    font-size:1.6rem;
+    font-weight:500;
+}
+
+/* MOBILE */
+@media (max-width:480px){
+    .text{ font-size:1.3rem; }
+    .final-text{ font-size:1.5rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO SLIDE -->
+<div class="slide active" style="background-image:url('1.jpg')">
+    <div class="overlay">
+        <div class="text typewriter" data-text="I want to tell you something… 🤍"></div>
+    </div>
+</div>
+
+<!-- MISSING NOTES -->
+<div class="slide" style="background-image:url('face.gif')">
+    <div class="overlay">
+        <div class="text typewriter" data-text="My eyes: missing your face 🤍"></div>
+    </div>
+</div>
+
+<div class="slide" style="background-image:url('lips.gif')">
+    <div class="overlay">
+        <div class="text typewriter" data-text="My lips: missing your lips 💋"></div>
+    </div>
+</div>
+
+<div class="slide" style="background-image:url('smell.gif')">
+    <div class="overlay">
+        <div class="text typewriter" data-text="My nose: missing your French Kiss body mist scent 🌸"></div>
+    </div>
+</div>
+
+<div class="slide" style="background-image:url('voice.gif')">
+    <div class="overlay">
+        <div class="text typewriter" data-text="My ears: missing your voice 🌙"></div>
+    </div>
+</div>
+
+<div class="slide" style="background-image:url('hug.gif')">
+    <div class="overlay">
+        <div class="text typewriter" data-text="My arms: missing your hugs 🫂"></div>
+    </div>
+</div>
+
+<!-- AFTER ARMS -->
+<div class="slide" style="background-image:url('missu.gif')">
+    <div class="overlay">
+        <div class="text final-text">Totally: <br>I miss you a lot 🤍</div>
+    </div>
+</div>
+
+<!-- LETTER (STOP HERE) -->
+<div class="slide letter-slide" style="background-image:url('18.jpg')">
+    <div class="letter">
+        <h2>To My Girl 🤍</h2>
+        <div class="typewriter letter-text" data-text="
+You are special to me in ways I don’t always know how to explain ✨
+
+With you, everything feels quieter, safer… more real 🤍
+Talking to you feels natural, like breathing 🌙
+Around you, I don’t have to pretend or protect myself — I can just be me 🫶
+
+It took me time to realise how different you are 💫
+The way you care 💖, the way you notice the little things 🌸,
+the way you love me without asking me to be anything else 🤍
+You accept me — completely — and that means more to me than you know 🫂
+
+You’re the one who stays with me late at night 🌌,
+listening to my random thoughts and half-finished sentences 💭
+You see through my smiles 🙂
+You ask if I’m okay even when I say I am 🥺
+You feel my pain before I ever put it into words ❤️‍🩹
+
+Thank you for choosing me 🤍, for being patient with me 🌱,
+for standing beside me when I’m unsure or weak 🤝
+You remind me that I matter ✨
+That I’m loved 💕
+That I’m not alone 🤍
+
+In a world full of noise 🌍, you are my calm 🌙
+My safe place 🏡
+My person 🤍
+
+Stay with me 🤍
+Not just today — but in all the quiet tomorrows too 🌅
+
+I love you 💖
+Always ♾️🤍
+"></div>
+    </div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let index = 0;
+let interval;
+
+// TYPEWRITER FUNCTION
+function typeWriter(element, text, speed = 35){
+    element.innerHTML = "";
+    let i = 0;
+    function typing(){
+        if(i < text.length){
+            element.innerHTML += text[i] === "\n" ? "<br>" : text[i];
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+    typing();
+}
+
+// SLIDE CONTROL
+function startSlides(){
+    interval = setInterval(() => {
+        slides[index].classList.remove('active');
+        index++;
+
+        if(slides[index].classList.contains('letter-slide')){
+            slides[index].classList.add('active');
+            const letterTW = slides[index].querySelector('.letter-text');
+            typeWriter(letterTW, letterTW.dataset.text, 25);
+            clearInterval(interval);
+            return;
+        }
+
+        slides[index].classList.add('active');
+        const tw = slides[index].querySelector('.typewriter');
+        if(tw) typeWriter(tw, tw.dataset.text);
+    }, 4500);
+
+    // start intro typing
+    typeWriter(slides[0].querySelector('.typewriter'), slides[0].querySelector('.typewriter').dataset.text);
+}
+
+startSlides();
+</script>
+
+</body>
+</html>
